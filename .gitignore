@@ -1,17 +1,18 @@
-# Environment / secrets
-backend/.env
+# Secrets: credentials come from environment variables only. Never commit these.
+.env
+.env.*
+!.env.example
 *.env
 
 # Python
 __pycache__/
 *.pyc
-*.pyo
+.pytest_cache/
 .venv/
 venv/
-*.egg-info/
 
 # Node
-frontend/node_modules/
+node_modules/
 frontend/dist/
 
 # OS
