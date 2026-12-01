@@ -1,5 +1,5 @@
 """
-Read the folder written by the engine's export_dashboard.py.
+Read the folder written by the engine's `statarb export` command.
 
 The dashboard treats these files as the single source of truth for pairs,
 hedge ratios, z-scores, the engine's own position book and backtest results.
@@ -35,7 +35,7 @@ class EngineStore:
             mtime = path.stat().st_mtime
         except FileNotFoundError:
             raise EngineDataError(
-                f"{path} not found. Run `python export_dashboard.py` in the engine "
+                f"{path} not found. Run `statarb export` in the engine "
                 f"repo, or point ENGINE_EXPORT_DIR at its output folder."
             ) from None
         with self._lock:

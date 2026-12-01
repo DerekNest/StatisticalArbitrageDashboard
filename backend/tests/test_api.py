@@ -34,7 +34,7 @@ def test_missing_export_is_503_not_crash(tmp_path):
     c = TestClient(create_app(make_settings(tmp_path / "nothing")))
     r = c.get("/api/pairs")
     assert r.status_code == 503
-    assert "export_dashboard.py" in r.json()["detail"]
+    assert "statarb export" in r.json()["detail"]
     assert c.get("/api/health").json()["engine"]["available"] is False
 
 
