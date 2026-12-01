@@ -1,7 +1,8 @@
 """
 Build sample_export/ with the real engine exporter on SYNTHETIC prices.
 
-    python scripts/make_sample_export.py --engine ../StatisticalArbitrageEngine
+    pip install -e ../StatisticalArbitrageEngine   # once
+    python scripts/make_sample_export.py
 
 The numbers are fake (seeded random walks), only the shapes are real. The
 manifest is tagged "sample": true so the UI shows a banner.
@@ -9,7 +10,6 @@ manifest is tagged "sample": true so the UI shows a banner.
 import argparse
 import json
 import shutil
-import sys
 import tempfile
 from pathlib import Path
 
@@ -19,7 +19,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def synthetic_prices(tickers, n=420, seed=11):
+def synthetic_prices(tickers, n=700, seed=11):
     rng = np.random.default_rng(seed)
     idx = pd.bdate_range(end=pd.Timestamp.today().normalize(), periods=n)
     out = {}
@@ -38,13 +38,11 @@ def synthetic_prices(tickers, n=420, seed=11):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--engine", default=str(ROOT.parent / "StatisticalArbitrageEngine"))
     ap.add_argument("--out", default=str(ROOT / "sample_export"))
     args = ap.parse_args()
 
-    sys.path.insert(0, args.engine)
-    import export_dashboard as ex
-    from config import CFG
+    from statarb import export as ex
+    from statarb.config import CFG
 
     pairs = [("PSX", "VLO", "energy"), ("GS", "C", "financials"),
              ("EQR", "UDR", "realestate"), ("DUK", "WEC", "utilities"),
@@ -65,10 +63,10 @@ def main():
             "positions": {
                 "GS/C": {"pair": "GS/C", "direction": 1, "entry_date": str(prices.index[-15].date()),
                          "entry_price_y": float(last["GS"]), "entry_price_x": float(last["C"]),
-                         "shares_y": 30.0, "shares_x": -45.0, "hedge_ratio": 0.92,
-                         "entry_zscore": -2.31},
+                         "shares_y": 30.0, "shares_x": -45.0, "hedge_ratio": 0.8,
+                         "entry_zscore": -2.31, "rescreen_date": str(prices.index[-120].date())},
             },
-            "last_rescreen": str(prices.index[-40].date()),
+            "last_rescreen": str(prices.index[-120].date()),
             "equity": 101250.0, "blacklisted": [],
             "trade_log": [
                 {"pair": "PSX/VLO", "entry_date": str(prices.index[-90].date()),

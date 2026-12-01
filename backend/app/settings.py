@@ -54,7 +54,7 @@ class Settings:
         return cls(
             engine_export_dir=Path(_first(env, "ENGINE_EXPORT_DIR") or DEFAULT_EXPORT_DIR),
             stale_after_hours=float(_first(env, "ENGINE_STALE_HOURS") or 36),
-            # Same names the engine's live_trader.py reads, then Alpaca's own SDK names.
+            # Same names the engine's `statarb live` reads, then Alpaca's own SDK names.
             alpaca_key=_first(env, "ALPACA_API_KEY", "APCA_API_KEY_ID"),
             alpaca_secret=_first(env, "ALPACA_API_SECRET", "APCA_API_SECRET_KEY"),
             alpaca_paper=_bool(_first(env, "ALPACA_PAPER"), default=True),

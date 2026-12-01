@@ -13,17 +13,17 @@ It shows what the **engine** sees (its pairs, hedge ratios, z-scores, signals, p
 ```
 StatisticalArbitrageEngine                         StatisticalArbitrageDashboard
 ──────────────────────────                         ─────────────────────────────
-live_trader.py ─┐                                  backend/ (FastAPI, read-only)
-walk_forward.py ├─► export_dashboard.py ─► dashboard_export/*.json ─► /api/pairs, /api/zscores,
-backtester.py  ─┘   (engine's own math)                                /api/positions, /api/backtest, /api/live
+statarb live   ─┐                                  backend/ (FastAPI, read-only)
+walk-forward   ├─► statarb export ─────► dashboard_export/*.json ─► /api/pairs, /api/zscores,
+backtest       ─┘   (engine's own math)                                /api/positions, /api/backtest, /api/live
                                                     Alpaca REST (GET only) ─► /api/broker/*
                                                                  │
                                                     frontend/ (React) ◄──────┘
 ```
 
 The dashboard does **no strategy math**. Pairs, hedge ratios and z-scores are produced by the engine's own
-`compute_spread → detect_regime → generate_signals` pipeline inside `export_dashboard.py`, so the chart always matches
-what the live trader acted on. The only numbers the API computes itself are descriptive stats of realised results
+live pair models (`statarb.live.trader.build_live_models`: screener β fixed at each rescreen, seeded z-score, the
+rescreen's tuned thresholds) inside `statarb export`, so the chart always matches what the live trader acted on. The only numbers the API computes itself are descriptive stats of realised results
 (Sharpe and drawdown of the equity curve, win rate and profit factor of closed trades).
 
 ## Panels
@@ -42,10 +42,10 @@ what the live trader acted on. The only numbers the API computes itself are desc
 
 ### 1. Engine: write the export
 
-In the engine repo, after `live_trader.py` runs (same scheduled task):
+In the engine repo, after `statarb live` runs (same scheduled task):
 
 ```bash
-python export_dashboard.py            # writes dashboard_export/
+statarb export                        # writes dashboard_export/
 ```
 
 ### 2. Backend
@@ -58,7 +58,7 @@ pip install -r requirements.txt
 
 # Defaults to ../StatisticalArbitrageEngine/dashboard_export when the repos sit side by side
 export ENGINE_EXPORT_DIR=/path/to/StatisticalArbitrageEngine/dashboard_export
-# Optional, read-only broker view (same names as the engine's live_trader.py):
+# Optional, read-only broker view (same names as the engine's `statarb live`):
 export ALPACA_API_KEY=...        # PowerShell: $env:ALPACA_API_KEY = "..."
 export ALPACA_API_SECRET=...
 export ALPACA_PAPER=true         # default
@@ -81,7 +81,7 @@ npm run dev        # http://localhost:5173, proxies /api to :8000
 
 ## Export contract (schema v1)
 
-`export_dashboard.py` writes these files. `manifest.json` is written last; the API refuses any other `schema_version`.
+`statarb export` writes these files. `manifest.json` is written last; the API refuses any other `schema_version`.
 
 | File | Contents |
 |---|---|

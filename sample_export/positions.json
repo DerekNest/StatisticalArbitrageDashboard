@@ -4,15 +4,16 @@
   "ticker_y": "GS",
   "ticker_x": "C",
   "direction": 1,
-  "entry_date": "2026-11-10",
+  "entry_date": "2026-11-11",
   "entry_zscore": -2.31,
-  "hedge_ratio": 0.92,
+  "hedge_ratio": 0.8,
+  "rescreen_date": "2026-06-17",
   "shares_y": 30.0,
   "shares_x": -45.0,
-  "entry_price_y": 40.026984,
-  "entry_price_x": 66.478795,
-  "last_price_y": 41.882641,
-  "last_price_x": 72.137672,
-  "mtm_pnl": -198.97974
+  "entry_price_y": 36.895327,
+  "entry_price_x": 110.53609,
+  "last_price_y": 35.319082,
+  "last_price_x": 107.22917,
+  "mtm_pnl": 101.52417
  }
 ]
